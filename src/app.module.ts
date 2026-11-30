@@ -6,6 +6,7 @@ import { PatientModule } from './patient/patient.module.js';
 
 import { DoctorModule } from './doctor/doctor.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CitasModule } from './citas/citas.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PatientModule,
     DoctorModule,
     AuthModule,
+    CitasModule,
   ],
   
 })
