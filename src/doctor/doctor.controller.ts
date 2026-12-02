@@ -5,7 +5,6 @@ import { Controller,
   Param,
 Delete, 
 ParseIntPipe,
-NotFoundException,
 Patch} from '@nestjs/common'
 import { DoctorService } from './doctor.service.js';
 import { CreateDoctorDto } from './dto/create-doctor.dto.js';
