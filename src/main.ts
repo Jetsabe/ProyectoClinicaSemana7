@@ -5,11 +5,13 @@ import { ValidationPipe } from '@nestjs/common'
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter.js'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { LoggingInterceptor } from './common/logging.interceptor.js';
+import { ConfigService } from '@nestjs/config';
 
 
 
 
 async function bootstrap() {
+  
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
@@ -17,7 +19,7 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true,forbidNonWhitelisted: true }))
   app.useGlobalInterceptors(new LoggingInterceptor())
  
-  await app.listen(process.env.PORT ?? 3000);
+
   const config = new DocumentBuilder()
   .setTitle('Clínica Salud Integral')
   .setDescription('API de la clínica, migrada a NestJS')
@@ -26,5 +28,7 @@ async function bootstrap() {
   .build()
   const document = SwaggerModule.createDocument(app, config)
 SwaggerModule.setup('api/docs', app, document)
+const configService = app.get(ConfigService);
+  await app.listen(configService.get<number>('PORT') ?? 3000);
 }
 await bootstrap();
