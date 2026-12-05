@@ -13,42 +13,47 @@ import { UseGuards } from '@nestjs/common'
 import { JwtAuthGuard } from '../auth/guard/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guard/roles.guard.js';
 import { Roles } from '../auth/decorator/roles.decorator.js';
+import { ApiOperation, ApiTags } from '@nestjs/swagger'
+import { ApiBearerAuth } from '@nestjs/swagger'
 
-@Controller('doctor')
+
+
+@ApiTags('Doctor')
+@ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('RECEPTION')
-export class DoctorsController {
-  // ...
-}
+@Controller('Doctor')
 
 
-
- @Controller('doctor')
 export class DoctorController {
   constructor(private readonly doctorService: DoctorService) {}
 
+  @Roles('RECEPTION', 'MANAGEMENT')
+  @ApiOperation({ summary: 'Lista todos los doctores' })
   @Get()
   findAll() {
     return this.doctorService.findAll();
   }
-
+ @Roles('RECEPTION', 'MANAGEMENT')
+    @ApiOperation({ summary: 'Lista de los doctores por ID' })
   @Get(':id')
   async findOne(@Param('id', ParseIntPipe) id: number) {
     return this.doctorService.findOne(id);
     
   }
-
+  @Roles('MANAGEMENT')
+    @ApiOperation({ summary: 'Crear doctores' })
   @Post()
   create(@Body() createDoctorDto: CreateDoctorDto) {
     return this.doctorService.create(createDoctorDto);
   }
-
+  @Roles('MANAGEMENT')
+    @ApiOperation({ summary: 'Actualizar doctores' })
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() UpdateDoctorDto: UpdateDoctorDto) {
     return this.doctorService.update(id, UpdateDoctorDto);
   }
-
-  @Delete(':id')
+   @Roles('MANAGEMENT')
+     @ApiOperation({ summary: 'Eliminar doctor' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.doctorService.remove(id);
   }

@@ -25,7 +25,7 @@ export class AuthService {
     if (!user || !(await bcrypt.compare(data.password, user.password))) {
       throw new UnauthorizedException('Credenciales inválidas')
     }
-    const payload = { sub: user.id, email: user.email };
+    const payload = { sub: user.id, email: user.email, role: user.role };
     const token = jwt.sign(payload, this.configService.getOrThrow<string>('JWT_SECRET'), { expiresIn: '8h' })
     
     return { token }

@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty} from '@nestjs/swagger';
 import {
   IsDateString,
   IsEnum,
@@ -7,6 +7,7 @@ import {
   IsOptional,
 } from 'class-validator';
 import { AppointmentStatus } from '../../generated/prisma/enums.js'; 
+
 
 export class CreateAppointmentDto {
   @ApiProperty({ example: '2026-12-05T14:30:00Z' })
